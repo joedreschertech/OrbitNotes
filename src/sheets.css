@@ -1,0 +1,37 @@
+.sheet-workspace {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-width:0;
+  min-height:0;
+  margin:10px 14px 8px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--bg);
+  overflow:hidden;
+}
+.sheet-workspace[hidden] {display:none}
+.sheet-workspace iframe {flex:1;width:100%;min-height:0;border:0;background:var(--bg)}
+.sheet-status {padding:6px 14px;text-align:right;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border)}
+.sheet-mode>.sidebar,
+.sheet-mode .document-tabs,
+.sheet-mode .format-toolbar-host,
+.sheet-mode .workspace-body,
+.sheet-mode .topbar-actions .icon-button {display:none}
+.sheet-mode .topbar {border-bottom:1px solid var(--border)}
+.sheet-breadcrumb-name {
+  background:transparent;color:var(--text);border:0;font:inherit;
+  min-width:80px;max-width:250px;padding:5px 8px;border-radius:7px;
+  transition:background .15s ease;
+}
+.sheet-breadcrumb-name:hover {background:var(--hover)}
+.sheet-breadcrumb-name:focus {outline:1px solid var(--accent);background:var(--hover)}
+@media (prefers-reduced-motion:no-preference) {
+  .sheet-workspace:not([hidden]),.app:not(.sheet-mode) .workspace-body {
+    animation:sheet-reveal .23s cubic-bezier(.2,.75,.25,1) both;
+  }
+}
+@keyframes sheet-reveal {
+  from {opacity:0;transform:translateY(6px)}
+  to {opacity:1;transform:translateY(0)}
+}

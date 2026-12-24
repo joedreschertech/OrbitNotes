@@ -1,0 +1,11 @@
+.note-find-bar { display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 8px 14px; background: var(--surface, #242427); color: var(--muted, #b7b3c0); border-bottom: 1px solid rgba(190,180,210,.1); font-size: 12px; line-height: 1.4; font-family: inherit; }
+.note-find-bar input { min-width: 80px; width: 230px; flex: 0 1 230px; background: rgba(0,0,0,.15); color: inherit; border: 1px solid rgba(190,180,210,.15); border-radius: 6px; padding: 6px 9px; outline: none; font: inherit; }
+.note-find-bar input:focus { border-color: #9680bb; box-shadow: 0 0 0 2px rgba(145,115,185,.15); }
+.note-find-count { white-space: nowrap; min-width: 64px; font-size: 11px; text-align: center; }
+.note-find-bar button { display: grid; place-items: center; padding: 5px; border: 0; border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+.note-find-bar button:hover, .note-find-bar button[aria-pressed=true] { background: rgba(145,115,185,.18); color: #ddc8fb; }
+.note-find-bar button:focus-visible { outline: 2px solid #a78bcf; outline-offset: 1px; }
+.note-find-bar button:disabled { opacity: .35; cursor: default; }
+.note-editor .note-find-match { background: rgba(184,148,83,.3); border-radius: 2px; }
+.note-editor .note-find-current { background: rgba(165,125,218,.65); color: #fff; box-shadow: 0 0 0 1px #bea0e5; }
+@media (max-width: 550px) { .note-find-bar { gap: 3px; padding: 7px; } .note-find-bar > svg { display: none; } .note-find-count { min-width: 52px; } }

@@ -1,0 +1,36 @@
+{
+  "runtime": "ZetaOffice graphical LibreOffice Calc / UNO",
+  "source": "https://github.com/allotropia/zetajs",
+  "binarySource": "https://cdn.zetaoffice.net/zetaoffice_latest/",
+  "binarySourceCode": "https://github.com/LibreOffice/core/tree/efaf0670b4d055f838a2849becb10f08aa06a257",
+  "obtained": "2026-11-12",
+  "licenses": [
+    "https://www.libreoffice.org/about-us/licenses/",
+    "ZETAJS-LICENSE",
+    "ZetaOffice-Licenses.html",
+    "PDFJS-APACHE-LICENSE.txt"
+  ],
+  "files": {
+    "soffice.js": {
+      "sha256": "5143e5354f470b87f86ba272bcfef857bd13e6f07b59666e48a7ccb89643cd77",
+      "bytes": 858124
+    },
+    "soffice.wasm": {
+      "sha256": "9ebd9a487e849a24b9c69f843ebdb451709c27b7722c010e36846433474a5bd4",
+      "bytes": 161667499
+    },
+    "soffice.data": {
+      "sha256": "3dab0a5448e599dccc1b1e69f4f86ea9eb30777c3f1ed7b9c386a5f4163e361c",
+      "bytes": 99520604
+    },
+    "soffice.data.js.metadata": {
+      "sha256": "5d9d909d0b9b38443c0f19704032d0fc12d654f6c9c24c2c3b237739c4848ae3",
+      "bytes": 215180
+    },
+    "zeta.js": {
+      "sha256": "647c824a64aed9fe2e3dcce72c3e325a047ac84e9da76a6c4593e80e8c644fd8",
+      "bytes": 43355
+    }
+  },
+  "localZetaJSPatch": "Resolve UNO typedef aliases used by Calc chart and drawing properties."
+}

@@ -1,0 +1,31 @@
+OrbitNotes spreadsheet engine and viewer notices
+
+The WebAssembly engine is ZetaOffice, a LibreOffice build from allotropia.
+Its original executable, split data, generated JavaScript and metadata retain
+their upstream licenses. They are not relicensed under the OrbitNotes MIT
+license. ZetaOffice-Licenses.html contains the upstream licensing information,
+including the Mozilla Public License 2.0 and third-party notices, from the
+exact build's source tree.
+
+The engine's embedded instdir/program/versionrc identifies build
+efaf0670b4d055f838a2849becb10f08aa06a257. The corresponding source and
+build instructions are freely available at:
+https://github.com/LibreOffice/core/tree/efaf0670b4d055f838a2849becb10f08aa06a257
+Download the corresponding source archive:
+https://github.com/LibreOffice/core/archive/efaf0670b4d055f838a2849becb10f08aa06a257.tar.gz
+Release binary origin: https://cdn.zetaoffice.net/zetaoffice_latest/
+The exact distributed files are identified by SHA-256 in runtime-manifest.json.
+OrbitNotes packages the unmodified engine assets with gzip for storage and
+splits them for browser delivery. This does not alter the underlying engine.
+
+ZetaJS (https://github.com/allotropia/zetajs) retains the MIT license in
+ZETAJS-LICENSE. OrbitNotes' vendored copy includes a local patch to resolve
+UNO typedef aliases used by Calc charts and drawing properties.
+
+PDF.js 6.4.299, copyright Mozilla Foundation, uses the Apache License 2.0.
+See PDFJS-APACHE-LICENSE.txt and the headers in pdf.mjs and pdf.worker.min.mjs.
+Source: https://github.com/mozilla/pdf.js/tree/v6.4.299
+Additional PDF.js shipped assets retain the per-component notices in the
+pdfjs/6.4.299 folder. The KaTeX font binaries retain SIL OFL 1.1 as described
+in fonts/FONT-LICENSE.txt. Application bundle dependency notices are in
+third-party-licenses.md.

@@ -1,0 +1,12 @@
+/* Keep notebook actions reachable while smaller widths scroll just the tools. */
+.writing-tools{flex:1;min-width:0;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.writing-tools::-webkit-scrollbar{display:none}
+.writing-tool{flex:none}
+.writing-tool-rail{overflow:visible}
+.writing-chrome{container-type:inline-size}
+@container(max-width:700px){
+ .writing-tool-rail{gap:4px;padding-left:8px;padding-right:8px}
+ .writing-tools,.writing-history,.writing-rail-actions{gap:0}
+ .writing-tool{min-width:44px;min-height:56px;font-size:9px}
+ .writing-action,.writing-history .writing-action{min-width:40px;min-height:44px}
+}

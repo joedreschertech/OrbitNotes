@@ -1,0 +1,33 @@
+.note-editor .image-node{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;margin:20px 0;position:relative}
+.note-editor .image-node[data-align=center]{align-items:center}
+.note-editor .image-node[data-align=right]{align-items:flex-end}
+.image-frame{position:relative;display:inline-flex;max-width:100%;line-height:0;cursor:grab;border-radius:6px}
+.note-editor .image-frame .note-image{margin:0;max-width:100%;height:auto;object-fit:contain;border-radius:6px}
+.image-node.is-selected .image-frame{outline:2px solid var(--accent);outline-offset:3px}
+.image-resize-handle{position:absolute;right:-6px;bottom:-6px;width:13px;height:13px;padding:0!important;border-radius:4px;border:2px solid var(--panel,#242426);background:var(--accent,#9d78d4);cursor:nwse-resize;touch-action:none;z-index:2}
+.image-resize-handle:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.image-tools{display:flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:100%;padding:6px 8px;margin-top:12px;border:1px solid var(--border,#39363e);background:var(--panel,#242426);border-radius:9px;box-shadow:0 3px 12px #0002;font:12px/1.3 system-ui;color:var(--muted,#b3adb9);user-select:none}
+.image-tools label{display:flex;align-items:center;gap:4px;margin-right:4px}
+.image-tools input{width:65px;max-width:65px;padding:4px 5px;border:1px solid var(--border,#39363e);border-radius:5px;background:var(--bg,#1c1c1f);color:var(--text,#eee);font:inherit}
+.image-tools button{display:grid;place-items:center;min-width:27px;height:27px;padding:4px;border:0;border-radius:5px;background:transparent;color:inherit;cursor:pointer}
+.image-tools button:hover,.image-tools button[aria-pressed=true]{background:color-mix(in srgb,var(--accent,#9d78d4) 20%,transparent);color:var(--accent,#b68be7)}
+.image-move-handle{display:grid;place-items:center;padding:3px;cursor:grab}
+.note-editor{position:relative;isolation:isolate;display:flow-root}
+.note-editor .node-image:has(>.image-node[data-layout=square]){float:left;max-width:50%;margin:0 22px 14px 0;position:relative;z-index:2}
+.note-editor .node-image:has(>.image-node[data-layout=square][data-align=right]){float:right;margin:0 0 14px 22px}
+.note-editor .image-node[data-layout=square]{margin:0}
+.note-editor .node-image:has(>.image-node[data-layout=topBottom]){clear:both}
+.note-editor .node-image:has(>.image-node[data-layout=behind]),.note-editor .node-image:has(>.image-node[data-layout=front]){position:relative;height:0;min-height:0;margin:0;overflow:visible;clear:both;pointer-events:none}
+.note-editor .image-node:is([data-layout=behind],[data-layout=front]){position:absolute;top:var(--image-offset-y,0px);left:var(--image-offset-x,0px);width:max-content;max-width:100%;margin:0;pointer-events:none}
+.note-editor .image-node:is([data-layout=behind],[data-layout=front])[data-align=center]{right:calc(-1 * var(--image-offset-x,0px));margin-left:auto;margin-right:auto}
+.note-editor .image-node:is([data-layout=behind],[data-layout=front])[data-align=right]{left:auto;right:calc(-1 * var(--image-offset-x,0px))}
+.note-editor .node-image:has(>.image-node[data-layout=behind]){z-index:auto}
+.note-editor .image-node[data-layout=behind] .image-frame{z-index:-1;pointer-events:auto}
+.note-editor .image-node[data-layout=front] .image-frame{pointer-events:auto}
+.note-editor .node-image:has(>.image-node[data-layout=front]){z-index:3}
+.note-editor :is(li,blockquote,td,th):has(>.node-image),.note-editor li>div:has(>.node-image){isolation:isolate}
+.note-editor li:has(>.node-image){display:flow-root list-item}
+.note-editor blockquote:has(>.node-image),.note-editor li>div:has(>.node-image){display:flow-root}
+.note-editor .image-node:is([data-layout=behind],[data-layout=front]) .image-tools{position:absolute;left:0;top:100%;width:max-content;max-width:min(400px,90vw);z-index:5;pointer-events:auto}
+.note-editor .image-node:is([data-layout=behind],[data-layout=front]) .image-move-handle{touch-action:none;cursor:move}
+@media print{.image-tools,.image-resize-handle{display:none!important}.image-node.is-selected .image-frame{outline:0}}

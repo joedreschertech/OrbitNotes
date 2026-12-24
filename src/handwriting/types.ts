@@ -1,0 +1,13 @@
+export type Tool = 'pen'|'pencil'|'highlighter'|'eraser'|'lasso'|'hand'|'shape'|'laser'|'text'|'tape';
+export type PenStyle = 'fountain'|'ballpoint'|'brush';
+export type ShapeType='line'|'rectangle'|'ellipse'|'triangle'|'arrow'|'angle'|'polyline'|'diamond'|'pentagon'|'hexagon';
+export type Paper = 'legal'|'white'|'grid'|'dots'|'blank'|'dark';
+export type Point = {x:number;y:number;pressure:number;time:number;tiltX?:number;tiltY?:number};
+export type Stroke = {id:string;tool:'pen'|'pencil'|'highlighter'|'shape'|'tape';color:string;width:number;opacity:number;points:Point[];originalPoints?:Point[];penStyle:PenStyle;shape?:ShapeType;lineStyle?:'solid'|'dashed'|'dotted';pressureSensitivity?:number;tipSharpness?:number;tipFlatness?:number;revealed?:boolean};
+export type TextItem = {id:string;x:number;y:number;text:string;color:string;size:number};
+export type PageImage = {id:string;src:string;x:number;y:number;width:number;height:number;originalWidth?:number;originalHeight?:number;sourceName:string};
+export type Page = {id:string;paper:Paper;strokes:Stroke[];texts:TextItem[];bookmarked:boolean;background?:string;sourceName?:string;images?:PageImage[]};
+export type Notebook = {version:1;id:string;title:string;pages:Page[];updatedAt:string};
+export type Settings = {tool:Tool;penStyle:PenStyle;color:string;width:number;eraserSize:number;eraserMode:'stroke'|'segment';eraseHighlighterOnly:boolean;autoDeselectEraser:boolean;scribbleErase:boolean;circleLasso:boolean;holdToShape:boolean;stylusOnly:boolean;fingerPan:boolean;stabilization:number;zoom:number;paper:Paper;shape:ShapeType;straightHighlighter:boolean;lineStyle:'solid'|'dashed'|'dotted';pressureSensitivity:number;tipSharpness:number;tipFlatness:number;eraserFilter:'all'|'pen'|'pencil'|'highlighter'|'tape';lassoMode:'freehand'|'rectangle';rulerEnabled:boolean;rulerAngle:number;rulerY:number};
+export const PAGE_WIDTH=816, PAGE_HEIGHT=1344;
+export const DEFAULT_SETTINGS:Settings={tool:'pen',penStyle:'fountain',color:'#243249',width:2.4,eraserSize:18,eraserMode:'stroke',eraseHighlighterOnly:false,autoDeselectEraser:true,scribbleErase:true,circleLasso:true,holdToShape:true,stylusOnly:false,fingerPan:true,stabilization:.35,zoom:1,paper:'legal',shape:'line',straightHighlighter:true,lineStyle:'solid',pressureSensitivity:1,tipSharpness:.5,tipFlatness:0,eraserFilter:'all',lassoMode:'freehand',rulerEnabled:false,rulerAngle:0,rulerY:400};

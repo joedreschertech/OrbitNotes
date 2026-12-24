@@ -1,0 +1,11 @@
+.folder-group{position:relative;outline:1px solid transparent;border-radius:6px;transition:background-color .12s ease,outline-color .12s ease}
+.folder-group.drag-destination{background:color-mix(in srgb,var(--accent) 19%,transparent);outline-color:color-mix(in srgb,var(--accent) 80%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
+.folder-group.drag-destination>.tree-folder{color:var(--accent)}
+.folder-group>.folder-children{min-height:20px;padding-bottom:8px}
+.folder-group.drag-destination>.folder-children>.tree-note{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tree-folder[draggable=true]{cursor:grab}
+.tree-folder[draggable=true]:active{cursor:grabbing}
+.sidebar-nav>button.drag-destination{background:var(--accent-bg);color:var(--accent);outline:1px solid var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.sidebar-nav>button{white-space:nowrap}
+.tree-note.drag-destination{background:var(--accent-bg);color:var(--accent);outline:1px solid var(--accent);outline-offset:-1px;box-shadow:inset 3px 0 0 var(--accent)}
+@media(prefers-reduced-motion:reduce){.folder-group{transition:none}}

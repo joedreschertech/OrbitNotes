@@ -1,0 +1,78 @@
+:root {
+ color-scheme: dark;
+ font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+ background: #202024;
+ color: #e8e4ed;
+ --sheet-accent: #c7b2dc;
+ --sheet-line: #ffffff12;
+ --sheet-hover: #352d40;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { display: grid; grid-template-rows: 38px minmax(0, 1fr); }
+#qtcanvas {
+ display: block;
+ width: 100%;
+ height: 100%;
+ padding: 0;
+ border: 0;
+ outline: 0;
+ visibility: hidden;
+ /* Calc draws the complete legacy Qt UI in a single canvas. Convert its
+    light display palette here without modifying workbook or export colors. */
+ filter: invert(.87) hue-rotate(180deg);
+}
+#loading {
+ position: absolute;
+ inset: 38px 0 0;
+ display: grid;
+ place-items: center;
+ padding: 28px;
+ text-align: center;
+ background: #202024;
+ color: #b8b1c1;
+ z-index: 2;
+}
+#loading.error { color: #ebbac5; }
+.sheet-tools {
+ min-width: 0;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 0 10px;
+ background: #232227;
+ border-bottom: 1px solid var(--sheet-line);
+ overflow: auto hidden;
+ scrollbar-width: none;
+}
+.sheet-tools button,
+.sheet-tools input:not([hidden]) {
+ appearance: none;
+ height: 26px;
+ border: 1px solid transparent;
+ border-radius: 7px;
+ background: transparent;
+ color: #d6cfdf;
+ padding: 0 9px;
+ font: inherit;
+ white-space: nowrap;
+ transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.sheet-tools button { cursor: pointer; }
+.sheet-tools button:hover { background: var(--sheet-hover); color: #f5effa; }
+.sheet-tools button:focus-visible,
+.sheet-tools input:focus-visible { outline: 1px solid var(--sheet-accent); outline-offset: -1px; }
+.sheet-tools .sheet-accent {
+ color: var(--sheet-accent);
+ background: #302739;
+ border-color: #9c78b32a;
+}
+.sheet-tools input:not([hidden]) { width: 86px; background: #1c1b20; border-color: var(--sheet-line); }
+.sheet-tools input::placeholder { color: #8c8496; }
+.sheet-tools [hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+ .sheet-tools button, .sheet-tools input { transition: none; }
+}
+
+/* Calc draws its own document-close button into the upper-right corner. */
+.sheet-engine-close-cover{position:absolute;top:38px;right:0;width:26px;height:24px;background:#242426;z-index:1}

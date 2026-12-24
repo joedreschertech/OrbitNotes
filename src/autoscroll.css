@@ -1,0 +1,20 @@
+.autoscroll-anchor {
+ position:fixed;
+ z-index:100;
+ width:28px;
+ height:28px;
+ transform:translate(-50%,-50%);
+ border:1px solid rgba(195,169,239,.65);
+ border-radius:50%;
+ background:rgba(38,31,49,.94);
+ color:#dfcff5;
+ box-shadow:0 2px 10px #0006;
+ pointer-events:none;
+ display:grid;
+ place-items:center;
+}
+.autoscroll-anchor span {display:flex;align-items:center;flex-direction:column;line-height:9px;font:11px/9px system-ui,sans-serif;}
+.autoscroll-anchor i {width:3px;height:3px;border-radius:50%;background:currentColor;margin:1px;}
+.autoscroll-active,.autoscroll-active * {cursor:ns-resize!important;}
+.autoscroll-active.autoscroll-up,.autoscroll-active.autoscroll-up * {cursor:n-resize!important;}
+.autoscroll-active.autoscroll-down,.autoscroll-active.autoscroll-down * {cursor:s-resize!important;}

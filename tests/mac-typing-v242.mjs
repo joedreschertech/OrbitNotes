@@ -1,0 +1,6 @@
+import {_electron,expect} from '@playwright/test';
+import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';
+const directory=await fs.mkdtemp(path.join(os.tmpdir(),'joenotes-typing-v242-'));
+const vault={version:1,folders:[],activeNoteId:'typing',notes:[{id:'typing',title:'Typing verification',folderId:null,createdAt:1,updatedAt:1,content:{type:'doc',content:[{type:'paragraph'}]}}]};await fs.writeFile(path.join(directory,'vault.json'),JSON.stringify(vault));
+const app=await _electron.launch({executablePath:path.join(os.homedir(),'.cache/joenotes-build/OrbitNotes.app/Contents/MacOS/OrbitNotes'),env:{...process.env,JOENOTES_TEST_DATA_DIR:directory}});
+try{const page=await app.firstWindow();const editor=page.getByRole('textbox',{name:'Note body',exact:true});await expect(editor).toBeVisible();await editor.click();await page.keyboard.type('Typing responds immediately and saves the final sentence.',{delay:8});await expect(editor).toContainText('Typing responds immediately');await app.close();const saved=JSON.parse(await fs.readFile(path.join(directory,'vault.json'),'utf8'));expect(JSON.stringify(saved)).toContain('Typing responds immediately and saves the final sentence.');console.log(JSON.stringify({passed:true,version:'1.24.2',typing:true,closeFlush:true,isolatedTestData:true}));}finally{await app.close().catch(()=>{});}

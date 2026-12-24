@@ -1,0 +1,73 @@
+import {_electron,expect} from '@playwright/test';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+const dir=await fs.mkdtemp(path.join(os.tmpdir(),'joenotes-sheets-native-'));
+const vault={version:1,activeNoteId:'lesson',folders:[{id:'school',name:'School',parentId:null}],notes:[{id:'lesson',title:'Microeconomics',folderId:'school',content:{type:'doc',content:[{type:'paragraph'}]},createdAt:1,updatedAt:1}]};
+await fs.writeFile(path.join(dir,'vault.json'),JSON.stringify(vault));
+let app;
+try{
+ app=await _electron.launch({executablePath:path.join(os.homedir(),'.cache/joenotes-build/OrbitNotes.app/Contents/MacOS/OrbitNotes'),env:{...process.env,JOENOTES_TEST_DATA_DIR:dir}});
+ await expect.poll(()=>app.windows().some(window=>window.url().startsWith('joenotes:')),{timeout:30000}).toBe(true);
+ let page=app.windows().find(window=>window.url().startsWith('joenotes:'));
+ page.on('pageerror',error=>console.log('Page error',error.message));
+ page.on('console',message=>{if(message.type()==='error')console.log('Console error',message.text().slice(0,220));});
+ await expect(page.getByRole('textbox',{name:'Note body'})).toBeVisible({timeout:30000});
+ expect(await page.evaluate(()=>crossOriginIsolated)).toBe(true);
+ await page.getByRole('textbox',{name:'Note body'}).click();await page.keyboard.type('/sheet ');
+ await page.getByRole('textbox',{name:'Sheet name'}).fill('Market workbook');
+ await page.getByRole('button',{name:'Create sheet',exact:true}).click();
+ let frame=page.frameLocator('iframe[title="JoeCells spreadsheet"]');
+ await expect(frame.locator('#qtcanvas')).toBeVisible({timeout:120000});
+ await expect(page.locator('.sheet-status')).toHaveText('All changes saved',{timeout:60000});
+ // The name box is a native Calc widget rendered into the canvas.
+ await frame.locator('#qtcanvas').click({position:{x:80,y:170}});
+ await page.keyboard.type('Demand');
+ // Leaving the sheet must also commit a still-open cell edit.
+ await page.getByRole('button',{name:'Microeconomics',exact:true}).first().click();
+ await expect(page.locator('.sheet-reference img')).toBeVisible({timeout:60000});
+ await expect.poll(async()=>JSON.parse(await fs.readFile(path.join(dir,'vault.json'),'utf8')).notes[0].embeddedSheets[0].data.length).toBeGreaterThan(1000);
+ const book=JSON.parse(await fs.readFile(path.join(dir,'vault.json'),'utf8')).notes[0].embeddedSheets[0];
+ await fs.writeFile('/private/tmp/joenotes-native-sheet-test.ods',Buffer.from(book.data,'base64'));
+ await page.screenshot({path:'/private/tmp/joenotes-native-sheet-preview.png'});
+ console.log('Saved workbook before relaunch');
+ await app.evaluate(({app})=>app.exit(0));app=null;
+ app=await _electron.launch({executablePath:path.join(os.homedir(),'.cache/joenotes-build/OrbitNotes.app/Contents/MacOS/OrbitNotes'),env:{...process.env,JOENOTES_TEST_DATA_DIR:dir}});
+ await expect.poll(()=>app.windows().some(window=>window.url().startsWith('joenotes:')),{timeout:30000}).toBe(true);
+ page=app.windows().find(window=>window.url().startsWith('joenotes:'));
+ page.on('pageerror',error=>console.log('Page error',error.message));
+ page.on('console',message=>{if(message.type()==='error')console.log('Console error',message.text().slice(0,220));});
+ await expect(page.locator('.sheet-reference-link')).toHaveText('Market workbook',{timeout:30000});
+ await page.locator('.sheet-reference-link').click();
+ frame=page.frameLocator('iframe[title="JoeCells spreadsheet"]');
+ await expect(frame.locator('#qtcanvas')).toBeVisible({timeout:120000});
+ await expect(page.locator('.sheet-status')).toHaveText('All changes saved',{timeout:30000});
+ await page.waitForTimeout(1000);
+ await page.screenshot({path:'/private/tmp/joenotes-native-sheet-before-second-edit.png'});
+ await frame.locator('#qtcanvas').click({position:{x:170,y:250}});
+ await page.keyboard.type('Supply');await page.keyboard.press('Enter');
+ await page.getByRole('button',{name:'Microeconomics',exact:true}).first().click();
+ await expect(page.locator('.sheet-reference img')).toBeVisible({timeout:60000});
+ const reopened=JSON.parse(await fs.readFile(path.join(dir,'vault.json'),'utf8')).notes[0].embeddedSheets[0];
+ const file='/private/tmp/joenotes-native-sheet-test.ods';
+ await fs.writeFile(file,Buffer.from(reopened.data,'base64'));
+ const {stdout}=await import('node:util').then(({promisify})=>import('node:child_process').then(({execFile})=>promisify(execFile)('/usr/bin/unzip',['-p',file,'content.xml'])));
+ expect(stdout).toContain('Demand');expect(stdout).toContain('Supply');
+ await page.locator('.sheet-reference-link').click();
+ await expect(frame.locator('#qtcanvas')).toBeVisible();
+ await page.waitForTimeout(450);
+ await expect(page.locator('.document-tabs')).toBeHidden();
+ await page.screenshot({path:'/private/tmp/joenotes-native-sheet-editor.png'});
+ await frame.locator('#qtcanvas').click({position:{x:290,y:255}});
+ await page.keyboard.type('Quit saves this');
+ await app.evaluate(({app})=>app.quit());
+ await page.waitForEvent('close',{timeout:35000}).catch(error=>{if(!page.isClosed())throw error;});
+ const finalBook=JSON.parse(await fs.readFile(path.join(dir,'vault.json'),'utf8')).notes[0].embeddedSheets[0];
+ await fs.writeFile(file,Buffer.from(finalBook.data,'base64'));
+ const finalXml=await import('node:util').then(({promisify})=>import('node:child_process').then(({execFile})=>promisify(execFile)('/usr/bin/unzip',['-p',file,'content.xml'])));
+ expect(finalXml.stdout).toContain('Quit saves this');
+ app=null;
+
+
+ console.log('Native sheet creation, full isolated Calc editor, disk save, preview and relaunch reopen passed.');
+}finally{await app?.evaluate(({app})=>app.exit(0)).catch(()=>{});await fs.rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:150});}

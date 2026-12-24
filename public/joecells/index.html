@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>JoeCells</title>
+ <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+ <div class="sheet-tools" role="toolbar" aria-label="Workbook tools">
+  <button id="import" type="button">Import</button>
+  <button type="button" data-export="ods">Export ODS</button>
+  <button type="button" data-export="xlsx">Export Excel</button>
+  <input id="range" aria-label="Select cell range" placeholder="A1:B10" size="9">
+  <button id="scatter" class="sheet-accent" type="button">Connected scatter</button>
+  <button id="suggestion" class="sheet-accent" type="button" hidden></button>
+  <input id="file" type="file" accept=".ods,.xlsx,.xls,.csv,.tsv" hidden>
+ </div>
+ <div id="loading" role="status">Opening JoeCells…</div>
+ <canvas id="qtcanvas" contenteditable="true" tabindex="0" aria-label="JoeCells spreadsheet editor"></canvas>
+ <span class="sheet-engine-close-cover" aria-hidden="true"></span>
+ <script src="./editor.js"></script>
+</body>
+</html>

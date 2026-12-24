@@ -1,0 +1,34 @@
+.access-page{position:relative;isolation:isolate;min-height:100svh;min-height:100dvh;overflow:hidden;background:#141518;color:#fff5f3;display:flex;justify-content:center;align-items:flex-start;padding:clamp(100px,23vh,250px) 24px 60px;color-scheme:dark}
+.access-page::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#11121608,#11121616 45%,#1112164d)}
+.access-content{width:min(100%,560px);text-align:center}
+.access-identity{display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 24px 24px #0007)}
+.access-icon{width:76px;height:76px;border-radius:20px;box-shadow:0 18px 32px #0006,0 1px 0 #ffffff24;object-fit:cover;margin-bottom:22px}
+.access-identity h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(72px,9.8vw,138px);letter-spacing:-.04em;line-height:1.15;margin:0;text-shadow:0 8px 4px #0002,0 22px 30px #0008}
+.access-form{width:min(100%,344px);margin:48px auto 0}
+.access-field{display:flex;align-items:center;min-height:58px;border:1px solid #ffffff26;border-radius:999px;background:#191a20aa;box-shadow:inset 0 1px 0 #ffffff08,0 14px 36px #0004;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:5px 6px 5px 23px;transition:border-color 160ms,box-shadow 160ms}
+.access-field:focus-within{border-color:#f4cbd88c;box-shadow:0 0 0 3px #eac0cd16,0 14px 36px #0004}
+.access-field input{width:100%;min-width:0;padding:10px 0;border:0;background:transparent;outline:none;color:#fff3f3;font:400 16px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.015em}
+.access-field input::placeholder{color:#d5cbd0;font-size:14px}
+.access-field input:focus-visible{outline:none}
+.access-field button{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:50%;color:#f8e3e9;background:#ffffff0b;transition:background-color 160ms,transform 160ms}
+.access-field button:disabled{opacity:.45}
+.access-field button:focus-visible{outline:2px solid #edcad7;outline-offset:3px}
+.access-field button:active{transform:scale(.96)}
+.access-feedback{min-height:52px;padding:12px 5px 0}
+.access-feedback p{margin:0;color:#f7c7d3;font-size:12px;line-height:1.6;text-shadow:0 2px 6px #000}
+.access-loading{height:100dvh;background:#191a1d}
+@media(hover:hover){.access-field button:not(:disabled):hover{background:#ffffff20}}
+@media(prefers-reduced-motion:no-preference){.access-identity{animation:access-arrive 900ms ease-out both,access-float 7s 900ms ease-in-out infinite}.access-form{animation:access-arrive 1s 140ms ease-out both}.access-spinner{animation:access-spin 1s linear infinite}@keyframes access-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes access-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes access-spin{to{transform:rotate(360deg)}}}
+@media(max-width:600px){.access-page{background-position:58% center;padding-top:max(140px,24svh)}.access-icon{width:66px;height:66px;border-radius:18px;margin-bottom:25px}.access-identity h1{font-size:clamp(64px,19vw,106px)}.access-form{margin-top:38px;width:min(100%,310px)}}
+@media(max-height:540px) and (orientation:landscape){.access-page{padding-top:40px;padding-bottom:20px}.access-icon{width:48px;height:48px;border-radius:13px;margin-bottom:12px}.access-identity h1{font-size:68px}.access-form{margin-top:24px}}
+.access-page{height:100dvh;min-height:0;overflow:auto;padding:clamp(36px,10vh,136px) 18px 44px;background:radial-gradient(ellipse at 50% 15%,#36294c,transparent 55%),#141418;color:#faf7ff}
+.access-identity h1{font:400 clamp(48px,9vw,86px)/1.1 Georgia,serif;letter-spacing:-.055em}
+.access-identity p,.access-form p{font-size:14px;color:#d1c8e0;margin:14px 0 0;line-height:1.5}
+.access-form{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px 6px}
+.access-form>*{grid-column:1/-1}
+.access-form button,.access-form a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:32px;font-size:14px;color:#e0d4ff;background:transparent;padding:12px 0}
+.access-form button[type=button]{grid-column:auto}
+.access-form .access-submit{background:#7447cb;color:white;font-weight:600;min-height:52px}
+.access-form a{font-size:13px;border-top:1px solid #ffffff18;border-radius:0;padding-top:22px;text-decoration:none}
+.access-form button:hover,.access-form a:hover{color:white;text-decoration:underline}
+.access-form .access-submit:hover{background:#8054da;text-decoration:none}

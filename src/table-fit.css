@@ -1,0 +1,17 @@
+/* The table retains its writing-width layout, then scales as one editable surface. */
+.note-editor .selectable-table {
+  min-width: 0;
+  width: 100%;
+  overflow: visible;
+}
+.note-editor .selectable-table > table {
+  width: var(--table-render-width, 740px) !important;
+  min-width: 0 !important;
+  max-width: none;
+  zoom: var(--table-fit-scale, 1);
+}
+.note-editor .selectable-table td,
+.note-editor .selectable-table th {
+  overflow-wrap: break-word;
+  word-break: normal;
+}

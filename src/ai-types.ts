@@ -1,0 +1,13 @@
+import type {JSONContent} from '@tiptap/core';
+import type {WorkspaceAction} from './assistant-workspace';
+export type AISelection={from:number;to:number;text:string;content?:JSONContent[];kind?:'text'|'table'|'chart'|'equation'|'image'|'list'|'content'};
+export type AIHandwriting={scope:'selection'|'pages';strokeCount?:number;pages:{pageNumber:number;label:string;image:string}[]};
+export type AIContext={noteId:string;content:JSONContent;selection?:AISelection;handwriting?:{pageId:string;selectedStrokeIds:string[]}};
+export type AIWorkspace={activeFolderId:string|null;activePageId?:string|null;truncated?:boolean;folders:{id:string;name:string;parentId:string|null}[];notes:{id:string;title:string;kind:'note'|'notebook';folderId:string|null;pages?:{id:string;label:string}[]}[]};
+export type AIRequest={requestId:string;prompt:string;note:{id:string;title:string;content:object};selection?:AISelection;history?:{role:'user'|'assistant';content:string}[];handwriting?:AIHandwriting;workspace?:AIWorkspace};
+export type AIStatus={available:boolean;providers:{nvidia:boolean;groq:boolean};secureStorage:boolean};
+export type AIProviderUsage={remainingFraction:number|null;state:'reported'|'unknown'|'limited';stale?:boolean;resetAt?:number;models?:{model:string;remainingFraction:number|null;state:'reported'|'unknown'|'limited';limitedUntil:number|null;windows:{kind:'requests'|'tokens';limit:number;remaining:number;resetAt:number|null}[];totalTokens:number}[];totalTokens?:number};
+export type AIUsageSnapshot={updatedAt:number|null;providers:{groq:AIProviderUsage;nvidia:AIProviderUsage}};
+export type AIResult={ok:true;reply:string;blocks?:JSONContent[];placement:'reply'|'append'|'replaceSelection';provider:string;model:string;scope?:{title:string};workspaceActions?:WorkspaceAction[];workspaceClarification?:string}|{ok:false;message:string;retryable?:boolean;failureReasons?:string[]};
+export type AIApply={id:string;context:AIContext;blocks:JSONContent[];placement:'append'|'replaceSelection'};
+export const AI_EVENTS={context:'joenotes:ai-context',requestContext:'joenotes:ai-request-context',apply:'joenotes:ai-apply',applied:'joenotes:ai-applied'} as const;

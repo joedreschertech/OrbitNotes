@@ -1,0 +1,9 @@
+.note-editor .selectable-table { position: relative; padding-top: 30px; margin-top: 12px; }
+.table-select-handle { position: absolute; top: 2px; left: 0; display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border: 1px solid transparent; border-radius: 4px; color: var(--muted, #a4a1aa); background: transparent; font: inherit; font-size: 11px; line-height: 20px; cursor: pointer; opacity: .65; }
+.selectable-table:hover .table-select-handle, .selectable-table:focus-within .table-select-handle, .table-select-handle:focus-visible { opacity: 1; background: #39333f; color: #ded4ed; }
+.table-select-handle:focus-visible { outline: 2px solid #a792dd; outline-offset: 2px; }
+.note-editor .selectedCell:after { background: rgb(137 106 184 / 20%); }
+.note-editor .selectable-table:has(.selectedCell) > table { outline: 1px solid #9c83c1; outline-offset: 2px; }
+.format-menu-item[data-disabled] { opacity: .45; }
+.table-chart-error { margin: 12px 0; padding: 10px 12px; background: #382c32; border-radius: 5px; color: #f1c3ca; font-size: 13px; }
+.table-chart-error button { margin-left: 10px; text-decoration: underline; }
