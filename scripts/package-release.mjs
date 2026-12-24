@@ -12,6 +12,7 @@ import * as asar from '@electron/asar';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const version=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8')).version;
 const names=['OrbitNotes-Mac-arm64.zip','OrbitNotes-Mac-x64.zip','OrbitNotes-Windows-x64.zip','OrbitNotes-Linux-x64.tar.gz'];
+const dmgNames=['OrbitNotes-Mac-arm64.dmg','OrbitNotes-Mac-x64.dmg'];
 const run=(cmd,args,options={})=>new Promise((res,rej)=>{
   const child=spawn(cmd,args,{cwd:root,stdio:'inherit',...options});
   child.once('error',rej);child.once('exit',(code,signal)=>code===0?res():rej(Error(cmd+' failed: '+(signal||code))));
@@ -54,6 +55,7 @@ try{
     for(const bin of [path.join(contents,'MacOS','OrbitNotes'),path.join(contents,'Resources','PhotosPicker.app','Contents','MacOS','PhotosPicker')])await run('lipo',['-verify_arch',arch==='x64'?'x86_64':'arm64',bin]);
     await checkAsar(path.join(contents,'Resources','app.asar'));
     for(const license of ['OrbitNotes-LICENSE.txt','Electron-LICENSE.txt','Chromium-licenses.html','Frontend-dependencies.md'])await fs.access(path.join(contents,'Resources','licenses',license));
+    await run(process.execPath,['scripts/create-mac-dmg.mjs',distApp,path.join(output,dmgNames[i]),arch]);
     await fs.rm(extracted,{recursive:true,force:true});
   }
   await run(process.execPath,['scripts/build-portable.mjs',output]);
@@ -62,12 +64,12 @@ try{
   await run('tar',['-xzf',path.join(output,names[3]),'-C',temp,'OrbitNotes/resources/app.asar']);
   await checkAsar(path.join(temp,'OrbitNotes/resources/app.asar'));
   const hashes=[];
-  for(const name of names){
+  for(const name of [...dmgNames,...names]){
     const hash=createHash('sha256');
     for await(const chunk of createReadStream(path.join(output,name)))hash.update(chunk);
     hashes.push(hash.digest('hex')+'  '+name);
   }
   await fs.writeFile(path.join(output,'SHA256SUMS.txt'),hashes.join('\n')+'\n');
   await run('shasum',['-a','256','-c','SHA256SUMS.txt'],{cwd:output});
-  console.log('Verified four archives for OrbitNotes '+version+'. No release has been uploaded.');
+  console.log('Verified two disk images and four archives for OrbitNotes '+version+'. No release has been uploaded.');
 }finally{await fs.rm(temp,{recursive:true,force:true});}

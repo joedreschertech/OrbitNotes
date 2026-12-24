@@ -2,17 +2,36 @@
 
 Write class notes, draw a diagram, and work through the numbers on the same page.
 
-**[Open in your browser](https://joenotes.vercel.app)** · [All downloads and checksums](https://github.com/shmoogus34/OrbitNotes/releases/latest)
+**[Open in your browser](https://joenotes.vercel.app)** · [All downloads and checksums](https://github.com/joedreschertech/OrbitNotes/releases/latest)
 
-| Computer | Download | Open |
+## Installation
+
+### macOS (recommended: DMG)
+
+Choose the right installer for your Mac. To check, open **Apple menu → About This Mac**:
+a Chip labeled M1, M2, M3, M4, or newer means Apple silicon; an Intel Processor means Intel.
+
+| Mac | Installer |
+| --- | --- |
+| Apple silicon (ARM64) | **[Download for Mac — Apple silicon (.dmg)](https://github.com/joedreschertech/OrbitNotes/releases/latest/download/OrbitNotes-Mac-arm64.dmg)** |
+| Intel (x64) | **[Download for Mac — Intel (.dmg)](https://github.com/joedreschertech/OrbitNotes/releases/latest/download/OrbitNotes-Mac-x64.dmg)** |
+
+1. Open the downloaded **.dmg** file.
+2. Drag **OrbitNotes** onto the **Applications** shortcut in the disk image.
+3. Eject the disk image, then open OrbitNotes from Applications.
+4. Choose local writing or create an account to sync between devices.
+
+### Windows, Linux, and the web
+
+| Platform | Download | Install |
 | --- | --- | --- |
-| Mac with Apple silicon | [Mac ZIP](https://github.com/shmoogus34/OrbitNotes/releases/latest/download/OrbitNotes-Mac-arm64.zip) | Unzip and drag OrbitNotes into Applications |
-| Mac with Intel | [Intel ZIP](https://github.com/shmoogus34/OrbitNotes/releases/latest/download/OrbitNotes-Mac-x64.zip) | Unzip and drag OrbitNotes into Applications |
-| Windows x64 | [Windows ZIP](https://github.com/shmoogus34/OrbitNotes/releases/latest/download/OrbitNotes-Windows-x64.zip) | Extract the whole folder, then open OrbitNotes.exe |
-| Linux x64 | [Linux archive](https://github.com/shmoogus34/OrbitNotes/releases/latest/download/OrbitNotes-Linux-x64.tar.gz) | Extract and run OrbitNotes from its folder |
-| Chromebook or other computer | [Browser app](https://joenotes.vercel.app) | Use a current browser. For installation, use the browser’s Install app menu if available. |
+| Windows x64 | [Windows ZIP](https://github.com/joedreschertech/OrbitNotes/releases/latest/download/OrbitNotes-Windows-x64.zip) | Extract the entire folder, then open OrbitNotes.exe. |
+| Linux x64 | [Linux archive](https://github.com/joedreschertech/OrbitNotes/releases/latest/download/OrbitNotes-Linux-x64.tar.gz) | Extract and run OrbitNotes from its folder. |
+| Chromebook or other devices | [Open in your browser](https://joenotes.vercel.app) | Use a current browser; choose Install app if available. |
 
-Desktop packages are preview builds. Mac builds are ad hoc signed and have no Apple notarization. Windows builds have no publisher signature. If your operating system blocks a download, use the browser app. Apple silicon is the desktop test platform.
+Desktop downloads are preview builds. Mac apps are ad hoc signed and not Apple-notarized, and Windows apps are not publisher-signed. If your operating system blocks the app, use the browser version. Mac Apple silicon and the Intel build under Rosetta passed spreadsheet tests; Linux passed native edit and persistence tests. The Windows package was verified but not run on Windows.
+
+The original Mac ZIP files remain available as [legacy downloads](https://github.com/joedreschertech/OrbitNotes/releases/latest) for compatibility.
 
 ## Start writing
 
@@ -49,10 +68,7 @@ The release retains legacy JoeNotes storage identifiers for compatibility.
 
 On macOS with the Swift toolchain, Node 24, and the dependencies installed, run
 `node scripts/package-release.mjs /path/to/new-empty-output-directory`. The
-command builds Apple silicon and Intel Mac ZIPs, a Windows x64 ZIP, and a Linux
-x64 tarball. It checks the Mac signatures and architectures after extraction,
-checks archive contents, and writes `SHA256SUMS.txt`. The ZIPs and tarball are
-portable packages, not installers. No app is installed or uploaded. Windows
+command builds drag-to-Applications DMGs and ZIPs for Apple silicon and Intel Macs, a Windows x64 ZIP, and a Linux x64 tarball. It checks the Mac signatures and architectures after extraction and verifies each mounted disk image, checks archive contents, and writes `SHA256SUMS.txt`. The DMGs provide drag-to-Applications installation, and the ZIPs and tarball are portable packages. No app is installed or uploaded. Windows
 and Linux archives are cross-built; test them natively before claiming support
 on a particular OS version.
 

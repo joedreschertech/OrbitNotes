@@ -7,7 +7,7 @@ import {usernameAddress,usernameHelp,usernamePattern} from './cloud/username';
 import './access.css';
 
 const Workspace=lazy(()=>import('./App'));
-const downloads='https://github.com/shmoogus34/OrbitNotes/releases/latest';
+const downloads='https://github.com/joedreschertech/OrbitNotes/releases/latest';
 const localMode='orbit.local.session';
 
 export default function AccessGate(){
