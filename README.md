@@ -2,7 +2,9 @@
 
 Write class notes, draw a diagram, and work through the numbers on the same page.
 
-**[Open in your browser](https://joenotes.vercel.app)** · [All downloads and checksums](https://github.com/joedreschertech/OrbitNotes/releases/latest)
+**[Open in your browser](https://orbitnotes.vercel.app)** · [All downloads and checksums](https://github.com/joedreschertech/OrbitNotes/releases/latest)
+
+The original JoeNotes web address remains available for existing local browser workspaces. Sign in with the same account to sync your notes on the new address.
 
 ## Installation
 
@@ -27,7 +29,7 @@ a Chip labeled M1, M2, M3, M4, or newer means Apple silicon; an Intel Processor 
 | --- | --- | --- |
 | Windows x64 | [Windows ZIP](https://github.com/joedreschertech/OrbitNotes/releases/latest/download/OrbitNotes-Windows-x64.zip) | Extract the entire folder, then open OrbitNotes.exe. |
 | Linux x64 | [Linux archive](https://github.com/joedreschertech/OrbitNotes/releases/latest/download/OrbitNotes-Linux-x64.tar.gz) | Extract and run OrbitNotes from its folder. |
-| Chromebook or other devices | [Open in your browser](https://joenotes.vercel.app) | Use a current browser; choose Install app if available. |
+| Chromebook or other devices | [Open in your browser](https://orbitnotes.vercel.app) | Use a current browser; choose Install app if available. |
 
 Desktop downloads are preview builds. Mac apps are ad hoc signed and not Apple-notarized, and Windows apps are not publisher-signed. If your operating system blocks the app, use the browser version. Mac Apple silicon and the Intel build under Rosetta passed spreadsheet tests; Linux passed native edit and persistence tests. The Windows package was verified but not run on Windows.
 
